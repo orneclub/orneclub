@@ -1,287 +1,281 @@
-export default function OrneClubWebsite() {
-  const products = [
-    {
-      name: 'Anti Tarnish Bow Ring',
-      price: '₹399',
-      image:
-        'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200&auto=format&fit=crop',
-    },
-    {
-      name: 'Waterproof Korean Earrings',
-      price: '₹499',
-      image:
-        'https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1200&auto=format&fit=crop',
-    },
-    {
-      name: 'Gold Plated Necklace',
-      price: '₹599',
-      image:
-        'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop',
-    },
-  ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orne Club | Anti Tarnish Jewellery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-  return (
-    <div className="min-h-screen bg-white text-black font-sans">
-      {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-wide">ORNE CLUB</h1>
+    body {
+      background: #ffffff;
+      color: #111;
+      line-height: 1.6;
+    }
 
-          <nav className="hidden md:flex gap-8 text-sm font-medium">
-            <a href="#collections" className="hover:text-gray-500">
-              Collections
-            </a>
-            <a href="#about" className="hover:text-gray-500">
-              About
-            </a>
-            <a href="#reviews" className="hover:text-gray-500">
-              Reviews
-            </a>
-            <a href="#contact" className="hover:text-gray-500">
-              Contact
-            </a>
-          </nav>
-        </div>
-      </header>
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 100;
+    }
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="h-[85vh] bg-cover bg-center flex items-center"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1400&auto=format&fit=crop')",
-          }}
-        >
-          <div className="bg-black/40 absolute inset-0" />
+    header h1 {
+      font-size: 32px;
+    }
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 text-white">
-            <div className="max-w-2xl">
-              <p className="uppercase tracking-[6px] text-sm mb-4">
-                Anti Tarnish Jewellery
-              </p>
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #111;
+      font-weight: bold;
+    }
 
-              <h2 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-                Waterproof Jewellery For Everyday Glam ✨
-              </h2>
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1400&auto=format&fit=crop') center/cover;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      color: white;
+    }
 
-              <p className="text-lg md:text-xl text-gray-100 mb-8 leading-relaxed">
-                Shop trendy anti tarnish jewellery, Korean earrings, gold plated rings and daily wear accessories designed for modern girls.
-              </p>
+    .hero-content {
+      max-width: 600px;
+    }
 
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="#collections"
-                  className="bg-white text-black px-8 py-4 rounded-full font-semibold hover:scale-105 transition"
-                >
-                  Shop Collection
-                </a>
+    .hero h2 {
+      font-size: 60px;
+      margin: 20px 0;
+      line-height: 1.1;
+    }
 
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  className="border border-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition"
-                >
-                  Instagram
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
 
-      {/* Trust Badges */}
-      <section className="py-10 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <h3 className="font-bold text-lg">Anti Tarnish</h3>
-            <p className="text-gray-600 text-sm mt-2">Made for long-lasting shine</p>
-          </div>
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-right: 15px;
+    }
 
-          <div>
-            <h3 className="font-bold text-lg">Waterproof</h3>
-            <p className="text-gray-600 text-sm mt-2">Perfect for daily wear</p>
-          </div>
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 20px;
+      padding: 60px 8%;
+      text-align: center;
+    }
 
-          <div>
-            <h3 className="font-bold text-lg">Affordable Luxury</h3>
-            <p className="text-gray-600 text-sm mt-2">Trendy styles under budget</p>
-          </div>
+    .products {
+      padding: 80px 8%;
+      background: #f7f7f7;
+    }
 
-          <div>
-            <h3 className="font-bold text-lg">PAN India Shipping</h3>
-            <p className="text-gray-600 text-sm mt-2">Fast & secure delivery</p>
-          </div>
-        </div>
-      </section>
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
 
-      {/* Collections */}
-      <section id="collections" className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <p className="uppercase tracking-[4px] text-sm text-gray-500 mb-4">
-              Trending Collection
-            </p>
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Best Selling Jewellery
-            </h2>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 30px;
+    }
 
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Discover stylish anti tarnish jewellery including rings, earrings and necklaces inspired by Korean fashion trends.
-            </p>
-          </div>
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {products.map((product, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300"
-              >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-80 w-full object-cover"
-                />
+    .card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
 
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
+    .card-content {
+      padding: 20px;
+    }
 
-                  <p className="text-gray-500 mb-4">
-                    Waterproof · Daily Wear · Gold Plated
-                  </p>
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
 
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold">{product.price}</span>
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
 
-                    <button className="bg-black text-white px-5 py-2 rounded-full hover:scale-105 transition">
-                      Shop Now
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    .shop-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      background: black;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+    }
 
-      {/* About */}
-      <section id="about" className="py-24">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <img
-              src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop"
-              alt="Orne Club"
-              className="rounded-3xl shadow-lg"
-            />
-          </div>
+    .about {
+      padding: 80px 8%;
+      text-align: center;
+    }
 
-          <div>
-            <p className="uppercase tracking-[4px] text-sm text-gray-500 mb-4">
-              About Orne Club
-            </p>
+    .about h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
 
-            <h2 className="text-4xl font-bold mb-6 leading-tight">
-              Jewellery That Matches Your Everyday Style 💛
-            </h2>
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 50px;
+    }
 
-            <p className="text-gray-700 leading-relaxed mb-6 text-lg">
-              Orne Club offers trendy anti tarnish jewellery designed for girls who love affordable luxury. From waterproof rings to Korean aesthetic earrings, every piece is made to elevate your daily outfits.
-            </p>
+    @media(max-width:768px){
+      .hero h2 {
+        font-size: 40px;
+      }
 
-            <ul className="space-y-4 text-gray-700">
-              <li>✔ Skin Friendly Jewellery</li>
-              <li>✔ Waterproof & Anti Tarnish</li>
-              <li>✔ Trendy Korean Designs</li>
-              <li>✔ Affordable Daily Wear Collection</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
 
-      {/* Reviews */}
-      <section id="reviews" className="py-20 bg-black text-white">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-12">Customer Love ✨</h2>
+  <header>
+    <h1>ORNE CLUB</h1>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white/10 rounded-3xl p-8 backdrop-blur-sm">
-              <p className="text-lg leading-relaxed mb-6">
-                “The quality is honestly amazing. I wear my ring daily and it still shines like new.”
-              </p>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-              <h4 className="font-semibold">— Priya</h4>
-            </div>
+  <section class="hero">
+    <div class="hero-content">
+      <p>Anti Tarnish Jewellery</p>
+      <h2>Waterproof Jewellery For Everyday Glam ✨</h2>
 
-            <div className="bg-white/10 rounded-3xl p-8 backdrop-blur-sm">
-              <p className="text-lg leading-relaxed mb-6">
-                “Best waterproof jewellery under budget. Super trendy Korean style designs.”
-              </p>
+      <p>
+        Shop trendy anti tarnish jewellery, Korean earrings, rings and necklaces for daily wear.
+      </p>
 
-              <h4 className="font-semibold">— Riya</h4>
-            </div>
-
-            <div className="bg-white/10 rounded-3xl p-8 backdrop-blur-sm">
-              <p className="text-lg leading-relaxed mb-6">
-                “Packaging and product quality both are beautiful. Perfect for gifting.”
-              </p>
-
-              <h4 className="font-semibold">— Anjali</h4>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="py-24 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="uppercase tracking-[4px] text-sm text-gray-500 mb-4">
-            Contact Us
-          </p>
-
-          <h2 className="text-5xl font-bold mb-6">Let’s Connect 💌</h2>
-
-          <p className="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
-            For orders, wholesale enquiries and collaborations, connect with Orne Club on Instagram or WhatsApp.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              className="bg-black text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition"
-            >
-              Instagram
-            </a>
-
-            <a
-              href="https://wa.me/919999999999"
-              target="_blank"
-              className="border border-black px-8 py-4 rounded-full font-semibold hover:bg-black hover:text-white transition"
-            >
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 py-10">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl font-bold">ORNE CLUB</h2>
-            <p className="text-gray-500 mt-2">
-              Anti Tarnish Jewellery • Waterproof Jewellery • Korean Jewellery
-            </p>
-          </div>
-
-          <div className="flex gap-6 text-sm text-gray-600">
-            <a href="#">Shipping Policy</a>
-            <a href="#">Return Policy</a>
-            <a href="#">Privacy Policy</a>
-          </div>
-        </div>
-      </footer>
+      <a href="#products" class="btn">Shop Collection</a>
+      <a href="https://instagram.com" class="btn">Instagram</a>
     </div>
-  );
-}
+  </section>
+
+  <section class="trust">
+    <div>
+      <h3>Anti Tarnish</h3>
+      <p>Made for long lasting shine</p>
+    </div>
+
+    <div>
+      <h3>Waterproof</h3>
+      <p>Perfect for daily wear</p>
+    </div>
+
+    <div>
+      <h3>Affordable Luxury</h3>
+      <p>Stylish jewellery under budget</p>
+    </div>
+
+    <div>
+      <h3>PAN India Shipping</h3>
+      <p>Fast delivery available</p>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="section-title">
+      <h2>Trending Jewellery</h2>
+      <p>Best selling anti tarnish collection</p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200&auto=format&fit=crop" alt="Bow Ring">
+
+        <div class="card-content">
+          <h3>Anti Tarnish Bow Ring</h3>
+          <p>Waterproof • Adjustable • Gold Plated</p>
+          <div class="price">₹399</div>
+          <a href="#" class="shop-btn">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1200&auto=format&fit=crop" alt="Earrings">
+
+        <div class="card-content">
+          <h3>Korean Earrings</h3>
+          <p>Daily Wear • Waterproof • Trendy</p>
+          <div class="price">₹499</div>
+          <a href="#" class="shop-btn">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop" alt="Necklace">
+
+        <div class="card-content">
+          <h3>Gold Plated Necklace</h3>
+          <p>Minimal • Anti Tarnish • Elegant</p>
+          <div class="price">₹599</div>
+          <a href="#" class="shop-btn">Shop Now</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Orne Club</h2>
+
+    <p>
+      Orne Club offers anti tarnish jewellery inspired by Korean fashion trends. Our collection includes waterproof rings, earrings and necklaces designed for modern girls who love affordable luxury.
+    </p>
+  </section>
+
+  <footer id="contact">
+    <h2>ORNE CLUB</h2>
+    <p>Anti Tarnish Jewellery • Waterproof Jewellery • Korean Jewellery</p>
+    <br>
+    <p>Instagram: @orneclub</p>
+  </footer>
+
+</body>
+</html>
